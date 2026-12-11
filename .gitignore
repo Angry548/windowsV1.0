@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+compose.override.yml
+windows/
+backups/
+*.iso
+*.qcow2
+*.raw
+*.img
+*.log
+__pycache__/
+*.py[cod]
+node_modules/

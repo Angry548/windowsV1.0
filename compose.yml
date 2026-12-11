@@ -1,0 +1,33 @@
+name: windows-v1
+
+services:
+  windows:
+    image: ${WINDOWS_IMAGE:-dockurr/windows:6.06}
+    container_name: windows-v1
+    environment:
+      VERSION: "${WINDOWS_VERSION:-11}"
+      LANGUAGE: "${WINDOWS_LANGUAGE:-Spanish}"
+      KEYBOARD: "${WINDOWS_KEYBOARD:-es-ES}"
+      REGION: "${WINDOWS_REGION:-es-ES}"
+      CPU_CORES: "${CPU_CORES:-4}"
+      RAM_SIZE: "${RAM_SIZE:-8G}"
+      DISK_SIZE: "${DISK_SIZE:-64G}"
+      USERNAME: "${WINDOWS_USERNAME:-Docker}"
+      PASSWORD: "${WINDOWS_PASSWORD:-}"
+      WEB: "Y"
+      WEB_PORT: "8006"
+      PROTECT: "Y"
+      AUDIO: "${AUDIO:-Y}"
+      KVM: "${KVM:-Y}"
+      RAM_CHECK: "Y"
+      VERIFY: "Y"
+      SHUTDOWN: "Y"
+      TIMEOUT: "105"
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "${WEB_HOST:-127.0.0.1}:${WEB_PORT:-8006}:8006"
+    volumes:
+      - ./windows:/storage
+    restart: "${RESTART_POLICY:-unless-stopped}"
+    stop_grace_period: 2m

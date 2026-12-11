@@ -1,0 +1,17 @@
+{
+  "name": "WindowsV1.0",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "bash scripts/setup.sh",
+  "forwardPorts": [8006],
+  "portsAttributes": {
+    "8006": {
+      "label": "WindowsV1.0 - visor gráfico privado",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    }
+  },
+  "remoteUser": "vscode"
+}
